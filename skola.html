@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Skola - Miljöpartiet Härnösand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #8DC8DB;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            touch-action: pan-y;
+            transition: transform 0.3s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #8DC8DB;
+            position: relative;
+        }
+
+        .back-arrow {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #2B5F3A;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            color: #1f4429;
+            transform: translateY(-50%) translateX(-3px);
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #2B5F3A;
+            margin-bottom: 10px;
+        }
+
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .video-container iframe {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .sections {
+            margin-top: 30px;
+        }
+
+        .expandable-section {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #2B5F3A 0%, #4A8B5C 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+            user-select: none;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #1f4429 0%, #3a7049 100%);
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .section-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .section-header.active .section-toggle {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .section-content.active {
+            max-height: 1000px;
+            padding: 20px;
+        }
+
+        .ingress {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-content li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .section-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2B5F3A;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #2B5F3A;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+            text-align: center;
+        }
+
+        .back-button:hover {
+            background: #1f4429;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <header>
+            <a href="index.html" class="back-arrow">←</a>
+            <h1>Skola</h1>
+        </header>
+
+        <div class="video-container">
+            <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F7752079588190774%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
+        </div>
+
+        <div class="sections">
+            <div class="expandable-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Öka antalet vuxna i skolan</h2>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <p class="ingress">
+                        Fler vuxna i klassrummet abc abc abcapa en tryggare och mer stödjande lärmiljö.
+                    </p>
+                    <ul>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>En jämställd skola</h2>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <p class="ingress">
+                        Alla elever ska ha samma möjligheter abc abc abc
+                    </p>
+                    <ul>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Satsa på elevhälsan</h2>
+                    <span class="section-toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <p class="ingress">
+                        En stark elevhälsa är grunden abc abc abc
+                    </p>
+                    <ul>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                        <li>Abc abc abc</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">← Tillbaka till startsidan</a>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const allHeaders = document.querySelectorAll('.section-header');
+            const allContents = document.querySelectorAll('.section-content');
+            
+            // Check if this section is already active
+            const isActive = header.classList.contains('active');
+            
+            // Close all sections
+            allHeaders.forEach(h => h.classList.remove('active'));
+            allContents.forEach(c => c.classList.remove('active'));
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            }
+        }
+
+        // Swipe gesture handler
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchEndX = 0;
+        let touchEndY = 0;
+
+        const container = document.getElementById('main-container');
+        const minSwipeDistance = 100;
+
+        container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            const currentX = e.changedTouches[0].screenX;
+            const deltaX = currentX - touchStartX;
+            const deltaY = Math.abs(e.changedTouches[0].screenY - touchStartY);
+            
+            // Only apply transform for horizontal swipes (not vertical scrolls)
+            if (Math.abs(deltaX) > deltaY && deltaX > 0) {
+                container.style.transform = `translateX(${Math.min(deltaX * 0.5, 150)}px)`;
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            touchEndY = e.changedTouches[0].screenY;
+            
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = Math.abs(touchEndY - touchStartY);
+            
+            // Reset transform
+            container.style.transform = '';
+            
+            // Check for right swipe (horizontal swipe with minimum distance)
+            if (deltaX > minSwipeDistance && Math.abs(deltaX) > deltaY) {
+                // Navigate back to index.html
+                window.location.href = 'index.html';
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>

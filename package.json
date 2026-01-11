@@ -1,0 +1,19 @@
+{
+  "name": "mobile-touch-gestures",
+  "version": "1.0.0",
+  "description": "Mobile web project with swipe and flick gesture support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "mobile",
+    "touch",
+    "gestures",
+    "swipe",
+    "flick"
+  ],
+  "author": "",
+  "license": "MIT"
+}

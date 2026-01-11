@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Mobile Touch Gestures</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Touch Gesture Demo</h1>
+            <p>Swipe or flick on the card below</p>
+        </header>
+
+        <div id="swipe-area" class="swipe-area">
+            <div class="card">
+                <h2>Swipe Me!</h2>
+                <p class="gesture-info">Try swiping in any direction</p>
+            </div>
+        </div>
+
+        <div class="debug-info">
+            <h3>Gesture Details:</h3>
+            <div id="info">
+                <p><strong>Direction:</strong> <span id="direction">-</span></p>
+                <p><strong>Distance:</strong> <span id="distance">0</span>px</p>
+                <p><strong>Velocity:</strong> <span id="velocity">0</span>px/ms</p>
+                <p><strong>Type:</strong> <span id="type">-</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
